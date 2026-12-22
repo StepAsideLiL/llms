@@ -1,0 +1,19 @@
+# LLM Documentation Hub
+
+> A growing hub of LLM-friendly documentation collections, published as `llms.txt` indexes and per-page Markdown for coding agents and chat assistants.
+
+Start with the collection that matches the library or product you need. Each collection's `llms.txt` lists its recommended entry points and individual Markdown pages; fetch only what is relevant. Full-text bundles are available for clients that cannot follow links. See the repository README for instructions on adding another collection.
+
+## Documentation Collections
+
+Curated indexes for each documentation collection in this hub.
+
+- [ProseMirror](prosemirror/llms.txt): Rich-text editor toolkit documentation, covering its guide, API reference, and official examples
+- [CodeMirror](codemirror/llms.txt): Code editor toolkit documentation, covering its system guide, API reference, extensions, community packages, and official examples
+
+## Full-Text Bundles
+
+Single-file collections for clients that need a complete documentation set in one fetch.
+
+- [ProseMirror full text](prosemirror/llms-full.txt): All 15 ProseMirror pages combined into one Markdown file
+- [CodeMirror full text](codemirror/llms-full.txt): All 27 CodeMirror pages combined into one Markdown file

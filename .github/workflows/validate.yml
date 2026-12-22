@@ -20,11 +20,5 @@ jobs:
         with:
           node-version: 22
 
-      - name: Rebuild combined full-text archive
-        run: node scripts/build-hub-full.mjs
-
-      - name: Check that llms-full.txt is committed
-        run: git diff --exit-code -- llms-full.txt
-
       - name: Validate indexes, links, and pages
         run: node scripts/validate.mjs

@@ -71,23 +71,19 @@ async function walk(dir) {
 }
 
 // Required repository files
-for (const file of ['llms.txt', 'llms-full.txt', 'index.html', '.nojekyll', 'README.md', 'AGENTS.md']) {
+for (const file of ['collections/llms.txt', 'index.html', '.nojekyll', 'README.md', 'AGENTS.md']) {
   if (!(await exists(path.join(root, file)))) addError(file, 'required file is missing')
 }
 
-// Validate the root hub index
-await validateLlmsFile('llms.txt')
-const rootIndexText = await fs.readFile(path.join(root, 'llms.txt'), 'utf8')
-const hubFullText = await fs.readFile(path.join(root, 'llms-full.txt'), 'utf8')
-if (!hubFullText.startsWith('# ')) addError('llms-full.txt', 'must start with an H1 title')
+// Validate the hub index inside collections/
+await validateLlmsFile('collections/llms.txt')
+const hubIndexText = await fs.readFile(path.join(root, 'collections/llms.txt'), 'utf8')
 
 // Validate the landing page
 const html = await fs.readFile(path.join(root, 'index.html'), 'utf8')
 const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1])
 await checkLinks('index.html', hrefs)
-for (const required of ['llms.txt', 'llms-full.txt']) {
-  if (!hrefs.includes(required)) addError('index.html', `must link to ${required}`)
-}
+if (!hrefs.includes('collections/llms.txt')) addError('index.html', 'must link to collections/llms.txt')
 
 // Validate every collection
 const collectionEntries = await fs.readdir(path.join(root, 'collections'), { withFileTypes: true })
@@ -119,11 +115,11 @@ for (const slug of slugs) {
     .map(target => path.posix.normalize(target))
   if (!indexTargets.includes('llms-full.txt')) addError(indexPath, 'must link to llms-full.txt')
 
-  if (!rootIndexText.includes(`(collections/${slug}/llms.txt)`)) {
-    addError('llms.txt', `does not link to ${indexPath}`)
+  if (!hubIndexText.includes(`(${slug}/llms.txt)`)) {
+    addError('collections/llms.txt', `does not link to ${slug}/llms.txt`)
   }
-  if (!rootIndexText.includes(`(collections/${slug}/llms-full.txt)`)) {
-    addError('llms.txt', `does not link to ${fullPath}`)
+  if (!hubIndexText.includes(`(${slug}/llms-full.txt)`)) {
+    addError('collections/llms.txt', `does not link to ${slug}/llms-full.txt`)
   }
   if (!html.includes(`collections/${slug}/llms.txt`)) {
     addError('index.html', `does not link to ${indexPath}`)
