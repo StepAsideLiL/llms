@@ -21,22 +21,22 @@ templates/collection/   # Template for a new collection
 3. Add the collection to `collections/llms.txt` and `index.html`.
 4. Run `node scripts/validate.mjs`.
 
-## Publish and use
+## Use
 
-Push to GitHub, then enable Pages: **Settings → Pages → Deploy from a branch → `main` / `/ (root)`**. `.nojekyll` serves the Markdown files directly.
+- Live site: https://stepasidelil.github.io/llms/
+- Hub index: https://stepasidelil.github.io/llms/collections/llms.txt
+- Repository: https://github.com/StepAsideLiL/llms
 
-```text
-https://<user-or-org>.github.io/<repo>/collections/llms.txt
-```
+The site is served by GitHub Pages from `main` / `/ (root)`. `.nojekyll` serves the Markdown files directly.
 
-For OpenCode, fetch that URL with `webfetch` or register the repository as a Git reference and start at `collections/llms.txt`.
+For OpenCode, fetch the hub index URL with `webfetch` or register the repository as a Git reference and start at `collections/llms.txt`.
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "references": {
     "llms-hub": {
-      "repository": "<user-or-org>/<repo>",
+      "repository": "StepAsideLiL/llms",
       "branch": "main",
       "description": "LLM documentation hub; start at collections/llms.txt."
     }
