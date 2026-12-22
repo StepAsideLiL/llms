@@ -1,0 +1,46 @@
+# CodeMirror Documentation
+
+> Complete LLM-friendly documentation for CodeMirror 6, covering the system architecture, full API reference, core extensions, community packages, and all official examples.
+
+Use the system guide to learn CodeMirror's architecture, immutable state, extensions, view lifecycle, styling, commands, state fields, and decorations. Consult the reference manual for exact APIs, and use the examples for complete, working implementations. Fetch only the pages you need.
+
+## Guides and Reference
+
+Core concepts, complete API details, and package directories for CodeMirror.
+
+- [System Guide](docs/guide.md): Architecture overview: modularity, immutable state, extensions, transactions, the view and update cycle, styling, commands, state fields, and decorations.
+- [Reference Manual](docs/ref.md): Complete API reference for the core CodeMirror packages, including state, view, language, commands, search, autocomplete, lint, collab, language-data, merge, lsp-client, and codemirror.
+- [List of Core Extensions](docs/extensions.md): List of core extensions and configuration options for editing, presentation, input handling, language support, primitives, and bundles.
+- [Community Packages](docs/community.md): Community-maintained keymaps, language packages, themes, editor extensions, and framework wrappers.
+
+## Examples
+
+Official examples with explanations and source code.
+
+- [Basic Editor Example](examples/basic.md): Create an editor with EditorView and configure it using basicSetup or individual extensions.
+- [Bundling Example](examples/bundle.md): Bundle CodeMirror with Rollup, including dependency resolution and bundle-size optimization.
+- [Configuration Example](examples/config.md): Understand configuration precedence, compartments, dynamic reconfiguration, and automatic language detection.
+- [Styling Example](examples/styling.md): Style CodeMirror with CSS, themes, base themes, syntax highlighting, and overflow and scrolling control.
+- [Tab Handling Example](examples/tab.md): Handle the Tab key accessibly with indentWithTab or custom bindings while preserving keyboard escape options.
+- [Huge Doc Demo](examples/million.md): Demonstration of a multi-million-line document and how CodeMirror limits parsing work for performance.
+- [Language Package Example](examples/lang-package.md): Build a language package with a Lezer parser, highlighting, indentation, folding, completions, and a LanguageSupport export.
+- [Mixed-Language Parsing Example](examples/mixed-language.md): Use parseMixed for hierarchical and overlay mixed-language parsing, plus language-specific support extensions.
+- [Selection Example](examples/selection.md): Work with single and multiple selection ranges, anchors, heads, and selection-updating transactions.
+- [Document Change Example](examples/change.md): Apply document changes with transactions, batch changes, replace selections, and transform each selection range.
+- [Decoration Example](examples/decoration.md): Use mark, widget, replace, and line decorations; provide them directly or indirectly; build underlines, toggles, and atomic ranges.
+- [Right-to-Left Text Example](examples/bidi.md): Support right-to-left text with bidi isolation and editor configuration.
+- [Undoable Effects Example](examples/inverted-effect.md): Make custom state effects undoable with invertedEffects and state-field logic.
+- [Split View Example](examples/split.md): Synchronize two editor views over one shared document while keeping a single undo history.
+- [Zebra Stripes Example](examples/zebra.md): Build a configurable zebra-striping extension using a facet, state field, and view plugin decorations.
+- [Internationalization Example](examples/translate.md): Internationalize editor UI strings with EditorState.phrases and a German translation example.
+- [Autocompletion Example](examples/autocompletion.md): Enable autocompletion, write completion sources, filter and rank results, and derive completions from syntax trees.
+- [Gutter Example](examples/gutter.md): Add line markers and interactive gutters, including breakpoint and empty-line gutters, and customize line numbers.
+- [Panel Example](examples/panel.md): Open, close, and update editor panels with showPanel, state fields, and dynamic panel content.
+- [Tooltip Example](examples/tooltip.md): Create cursor-position and hover tooltips with StateField, showTooltip, and hoverTooltip.
+- [Read-Only Editor Example](examples/readonly.md): Combine EditorState.readOnly and EditorView.editable for inert, focusable, or editable editor configurations.
+- [Lint Example](examples/lint.md): Run a syntax-tree-based linter, display diagnostics and gutter markers, and offer quick-fix actions.
+- [Collaborative Example](examples/collab.md): Implement collaborative editing with a central authority, peer logic, update rebasing, shared effects, and history management.
+
+## Complete Bundle
+
+- [Full CodeMirror documentation](llms-full.txt): All 27 CodeMirror pages combined into one Markdown file, for clients that cannot fetch pages individually

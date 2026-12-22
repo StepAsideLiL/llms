@@ -1,0 +1,34 @@
+# ProseMirror Documentation
+
+> Complete LLM-friendly documentation for ProseMirror, covering its core concepts, full public API reference, and all official examples.
+
+Use the guide to understand ProseMirror's document model, schemas, transformations, editor state, views, commands, and collaborative editing. Consult the reference manual for exact APIs, and use the examples for complete, working implementations. Fetch only the pages you need.
+
+## Guides and Reference
+
+Core concepts and complete API details for the ProseMirror packages.
+
+- [Guide](docs/guide.md): Core concepts and architecture: documents, schemas, transformations, editor state, views, commands, and collaborative editing.
+- [Reference Manual](docs/ref.md): Complete public API reference for ProseMirror packages, including classes, methods, properties, and types.
+
+## Examples
+
+Official examples with explanations and source code.
+
+- [basic example](examples/basic.md): Set up a full editor with the basic schema, list nodes, example plugins, keymaps, and CSS.
+- [dino example](examples/dino.md): Add a custom inline node type to a schema and expose insertion commands through a menu.
+- [markdown example](examples/markdown.md): Parse and serialize Markdown with ProseMirror and switch between a textarea and a WYSIWYM editor.
+- [tooltip example](examples/tooltip.md): Build a selection-size tooltip with widget decorations and a plugin view that tracks the selection.
+- [upload example](examples/upload.md): Handle asynchronous image uploads with placeholder decorations while files are uploading.
+- [schema example](examples/schema.md): Define schemas from scratch, including block nodes, groups, inline nodes, marks, and custom commands.
+- [menu example](examples/menu.md): Build a custom menu bar tied to ProseMirror commands and update it whenever the editor state changes.
+- [folding example](examples/fold.md): Implement foldable sections using node views, decorations, and plugin state.
+- [embedded editor example](examples/codemirror.md): Embed a CodeMirror editor inside a ProseMirror code block node view and keep both editors in sync.
+- [lint example](examples/lint.md): Lint document prose, highlight problems with decorations, and provide commands to fix them.
+- [footnote example](examples/footnote.md): Implement footnotes as inline nodes with nested sub-editors opened in a tooltip.
+- [change tracking example](examples/track.md): Track changes in a plugin, commit snapshots, and revert commits by rebasing inverted steps.
+- [collab example](examples/collab.md): Overview of the collaborative editing demo and its server-side authority setup.
+
+## Complete Bundle
+
+- [Full ProseMirror documentation](llms-full.txt): All 15 ProseMirror pages combined into one Markdown file, for clients that cannot fetch pages individually

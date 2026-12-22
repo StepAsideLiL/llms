@@ -1,0 +1,19 @@
+# ProseMirror and CodeMirror Documentation
+
+> Complete LLM-friendly documentation bundles for the ProseMirror rich-text editor and the CodeMirror 6 code editor.
+
+Each library has its own index and full-text bundle. Start with the relevant library's llms.txt, then fetch only the per-page Markdown files you need. A combined full-text bundle is also available for single-file ingestion.
+
+## ProseMirror
+
+- [ProseMirror documentation index](prosemirror/llms.txt): Curated links to the ProseMirror guide, API reference, and all 13 official examples
+- [ProseMirror full documentation](prosemirror/llms-full.txt): All 15 ProseMirror pages combined into one Markdown file
+
+## CodeMirror
+
+- [CodeMirror documentation index](codemirror/llms.txt): Curated links to the CodeMirror system guide, API reference, extensions, community packages, and all 23 official examples
+- [CodeMirror full documentation](codemirror/llms-full.txt): All 27 CodeMirror pages combined into one Markdown file
+
+## Complete Bundle
+
+- [Combined full documentation](llms-full.txt): All 42 ProseMirror and CodeMirror pages combined into one Markdown file
