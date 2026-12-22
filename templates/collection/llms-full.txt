@@ -1,0 +1,9 @@
+# {{COLLECTION_NAME}} Documentation
+
+> Complete full-text documentation for {{COLLECTION_NAME}}.
+
+This file contains the full text of {{PAGE_COUNT}} pages. Each page begins with its title and source URL.
+
+---
+
+<!-- Add page Markdown below. Put this separator between pages: a blank line, ---, and another blank line. -->

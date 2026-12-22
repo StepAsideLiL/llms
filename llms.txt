@@ -1,19 +1,23 @@
-# ProseMirror and CodeMirror Documentation
+# LLM Documentation Hub
 
-> Complete LLM-friendly documentation bundles for the ProseMirror rich-text editor and the CodeMirror 6 code editor.
+> A growing hub of LLM-friendly documentation collections, published as `llms.txt` indexes and per-page Markdown for coding agents and chat assistants.
 
-Each library has its own index and full-text bundle. Start with the relevant library's llms.txt, then fetch only the per-page Markdown files you need. A combined full-text bundle is also available for single-file ingestion.
+Start with the collection that matches the library or product you need. Each collection's `llms.txt` lists its recommended entry points and individual Markdown pages; fetch only what is relevant. Full-text bundles are available for clients that cannot follow links. See `README.md` for instructions on adding another collection to the hub.
 
-## ProseMirror
+## Documentation Collections
 
-- [ProseMirror documentation index](prosemirror/llms.txt): Curated links to the ProseMirror guide, API reference, and all 13 official examples
-- [ProseMirror full documentation](prosemirror/llms-full.txt): All 15 ProseMirror pages combined into one Markdown file
+Curated indexes for each documentation collection in this hub.
 
-## CodeMirror
+- [ProseMirror](collections/prosemirror/llms.txt): Rich-text editor toolkit documentation, covering its guide, API reference, and official examples
+- [CodeMirror](collections/codemirror/llms.txt): Code editor toolkit documentation, covering its system guide, API reference, extensions, community packages, and official examples
 
-- [CodeMirror documentation index](codemirror/llms.txt): Curated links to the CodeMirror system guide, API reference, extensions, community packages, and all 23 official examples
-- [CodeMirror full documentation](codemirror/llms-full.txt): All 27 CodeMirror pages combined into one Markdown file
+## Full-Text Bundles
 
-## Complete Bundle
+Single-file collections for clients that need a complete documentation set in one fetch.
 
-- [Combined full documentation](llms-full.txt): All 42 ProseMirror and CodeMirror pages combined into one Markdown file
+- [ProseMirror full text](collections/prosemirror/llms-full.txt): All 15 ProseMirror pages combined into one Markdown file
+- [CodeMirror full text](collections/codemirror/llms-full.txt): All 27 CodeMirror pages combined into one Markdown file
+
+## Complete Hub Archive
+
+- [Complete full-text archive](llms-full.txt): All 42 pages from every collection in the hub, combined into one Markdown file

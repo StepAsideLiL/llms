@@ -1,0 +1,21 @@
+# {{COLLECTION_NAME}}
+
+> {{ONE_SENTENCE_SUMMARY}}
+
+{{USAGE_GUIDANCE}}
+
+## Guides and Reference
+
+{{REFERENCE_SECTION_SUMMARY}}
+
+- [{{PAGE_TITLE}}](docs/{{PAGE_FILE}}.md): {{PAGE_DESCRIPTION}}
+
+## Examples
+
+{{EXAMPLES_SECTION_SUMMARY}}
+
+- [{{PAGE_TITLE}}](examples/{{PAGE_FILE}}.md): {{PAGE_DESCRIPTION}}
+
+## Complete Bundle
+
+- [Full {{COLLECTION_NAME}} documentation](llms-full.txt): All pages in this collection combined into one Markdown file

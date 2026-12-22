@@ -1,58 +1,13 @@
-# ProseMirror and CodeMirror Documentation
+# LLM Documentation Hub: Full Text Archive
 
-> Complete documentation, guides, API references, and examples for the ProseMirror and CodeMirror editor libraries, compiled from their official websites.
+> Complete full-text archive of every documentation collection in this hub.
 
-This file contains the full text of 42 pages (15 ProseMirror and 27 CodeMirror). Each page begins with its title and source URL.
+This file combines all pages from 2 documentation collections (42 pages) into one Markdown document. Each page begins with its title and source URL. Prefer the per-collection `llms.txt` indexes and individual Markdown pages; use this archive only when a client needs the entire hub in one fetch.
 
-## Table of Contents
+## Contents
 
-### ProseMirror
-
-- [ProseMirror Guide](https://prosemirror.net/docs/guide/)
-- [ProseMirror Reference Manual](https://prosemirror.net/docs/ref/)
-- [ProseMirror basic example](https://prosemirror.net/examples/basic/)
-- [ProseMirror dino example](https://prosemirror.net/examples/dino/)
-- [ProseMirror markdown example](https://prosemirror.net/examples/markdown/)
-- [ProseMirror tooltip example](https://prosemirror.net/examples/tooltip/)
-- [ProseMirror upload example](https://prosemirror.net/examples/upload/)
-- [ProseMirror schema example](https://prosemirror.net/examples/schema/)
-- [ProseMirror menu example](https://prosemirror.net/examples/menu/)
-- [ProseMirror folding example](https://prosemirror.net/examples/fold/)
-- [ProseMirror embedded editor example](https://prosemirror.net/examples/codemirror/)
-- [ProseMirror lint example](https://prosemirror.net/examples/lint/)
-- [ProseMirror footnote example](https://prosemirror.net/examples/footnote/)
-- [ProseMirror change tracking example](https://prosemirror.net/examples/track/)
-- [ProseMirror collab example](https://prosemirror.net/examples/collab/#edit-Example)
-
-### CodeMirror
-
-- [CodeMirror: System Guide](https://codemirror.net/docs/guide/)
-- [CodeMirror: Reference Manual](https://codemirror.net/docs/ref/)
-- [CodeMirror: List of Core Extensions](https://codemirror.net/docs/extensions/)
-- [CodeMirror: Community Packages](https://codemirror.net/docs/community/)
-- [CodeMirror: Basic Editor Example](https://codemirror.net/examples/basic/)
-- [CodeMirror: Bundling Example](https://codemirror.net/examples/bundle/)
-- [CodeMirror: Configuration Example](https://codemirror.net/examples/config/)
-- [CodeMirror: Styling Example](https://codemirror.net/examples/styling/)
-- [CodeMirror: Tab Handling Example](https://codemirror.net/examples/tab/)
-- [CodeMirror: Huge Doc Demo](https://codemirror.net/examples/million/)
-- [CodeMirror: Language Package Example](https://codemirror.net/examples/lang-package/)
-- [CodeMirror: Mixed-Language Parsing Example](https://codemirror.net/examples/mixed-language/)
-- [CodeMirror: Selection Example](https://codemirror.net/examples/selection/)
-- [CodeMirror: Document Change Example](https://codemirror.net/examples/change/)
-- [CodeMirror: Decoration Example](https://codemirror.net/examples/decoration/)
-- [CodeMirror: Right-to-Left Text Example](https://codemirror.net/examples/bidi/)
-- [CodeMirror: Undoable Effects Example](https://codemirror.net/examples/inverted-effect/)
-- [CodeMirror: Split View Example](https://codemirror.net/examples/split/)
-- [CodeMirror: Zebra Stripes Example](https://codemirror.net/examples/zebra/)
-- [CodeMirror: Internationalization Example](https://codemirror.net/examples/translate/)
-- [CodeMirror: Autocompletion Example](https://codemirror.net/examples/autocompletion/)
-- [CodeMirror: Gutter Example](https://codemirror.net/examples/gutter/)
-- [CodeMirror: Panel Example](https://codemirror.net/examples/panel/)
-- [CodeMirror: Tooltip Example](https://codemirror.net/examples/tooltip/)
-- [CodeMirror: Read-Only Editor Example](https://codemirror.net/examples/readonly/)
-- [CodeMirror: Lint Example](https://codemirror.net/examples/lint/)
-- [CodeMirror: Collaborative Example](https://codemirror.net/examples/collab/)
+- **ProseMirror Documentation** — 15 pages: [collection index](collections/prosemirror/llms.txt), [full text](collections/prosemirror/llms-full.txt)
+- **CodeMirror Documentation** — 27 pages: [collection index](collections/codemirror/llms.txt), [full text](collections/codemirror/llms-full.txt)
 
 ---
 
