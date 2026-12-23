@@ -1,0 +1,19 @@
+{
+  "skills": [
+    {
+      "name": "llms-hub",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "prosemirror",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "codemirror",
+      "version": "1",
+      "files": ["SKILL.md"]
+    }
+  ]
+}

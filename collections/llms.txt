@@ -17,3 +17,9 @@ Single-file collections for clients that need a complete documentation set in on
 
 - [ProseMirror full text](prosemirror/llms-full.txt): All 15 ProseMirror pages combined into one Markdown file
 - [CodeMirror full text](codemirror/llms-full.txt): All 27 CodeMirror pages combined into one Markdown file
+
+## Skills
+
+OpenCode can load the hub as an HTTP skills catalog.
+
+- [Skills catalog](../skills/index.json): HTTP skills catalog with `llms-hub`, `prosemirror`, and `codemirror` skills for OpenCode
