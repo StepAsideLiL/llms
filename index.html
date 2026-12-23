@@ -109,15 +109,6 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: .92em;
     }
-    pre {
-      overflow-x: auto;
-      padding: 1rem;
-      border: 1px solid #dbe3ef;
-      border-radius: .75rem;
-      background: #fff;
-      font-size: .9rem;
-      line-height: 1.5;
-    }
     @media (prefers-color-scheme: dark) {
       body { background: #111722; color: #e8eef8; }
       .eyebrow, .lead, .card p, footer { color: #a9b7cc; }
@@ -125,7 +116,6 @@
       .button { border-color: #33435c; background: #1a2332; color: #e8eef8; }
       .button.primary { border-color: #6da1ff; background: #6da1ff; color: #0b1220; }
       .card { border-color: #2b3a50; background: #1a2332; box-shadow: none; }
-      pre { border-color: #2b3a50; background: #1a2332; }
     }
   </style>
 </head>
@@ -140,7 +130,6 @@
       </p>
       <p class="actions">
         <a class="button primary" href="collections/llms.txt">Open collections index</a>
-        <a class="button" href="skills/index.json">Open skills catalog</a>
       </p>
     </header>
 
@@ -172,16 +161,6 @@
       <h2>Using this hub</h2>
       <p>Start with <a href="collections/llms.txt"><code>collections/llms.txt</code></a>, choose the relevant collection, and fetch only the pages you need. Each collection index links to individual Markdown files and a full-text bundle.</p>
       <p>For hosting and agent setup, see <a href="README.md">README.md</a>.</p>
-    </section>
-
-    <section>
-      <h2>OpenCode skills</h2>
-      <p>Add the published HTTP skills catalog to <code>opencode.jsonc</code> to load the <code>llms-hub</code>, <code>prosemirror</code>, and <code>codemirror</code> skills:</p>
-      <pre><code>{
-  "$schema": "https://opencode.ai/config.json",
-  "skills": ["https://stepasidelil.github.io/llms/skills/"]
-}</code></pre>
-      <p>The catalog is at <a href="skills/index.json"><code>skills/index.json</code></a>. Increment a skill's version in the catalog whenever its files change.</p>
     </section>
 
     <footer>

@@ -9,13 +9,8 @@ collections/
   llms.txt              # Hub index
   prosemirror/          # llms.txt, llms-full.txt, docs/, examples/
   codemirror/           # llms.txt, llms-full.txt, docs/, examples/
-skills/
-  index.json            # OpenCode HTTP skills catalog
-  llms-hub/             # Hub workflow skill
-  prosemirror/          # ProseMirror docs skill
-  codemirror/           # CodeMirror docs skill
 index.html              # Landing page
-scripts/validate.mjs    # Validates indexes, links, and skills catalog
+scripts/validate.mjs    # Validates indexes and links
 templates/collection/   # Template for a new collection
 ```
 
@@ -24,24 +19,21 @@ templates/collection/   # Template for a new collection
 1. Copy `templates/collection/` to `collections/<slug>/` and fill in placeholders.
 2. Add Markdown pages under `docs/` or `examples/` with an H1 title and `Source:` line. Link them from the collection's `llms.txt` and include them in `llms-full.txt`.
 3. Add the collection to `collections/llms.txt` and `index.html`.
-4. Optionally add a skill under `skills/<name>/SKILL.md` and list it in `skills/index.json`.
-5. Run `node scripts/validate.mjs`.
+4. Run `node scripts/validate.mjs`.
 
 ## Use
 
 - Live site: https://stepasidelil.github.io/llms/
 - Hub index: https://stepasidelil.github.io/llms/collections/llms.txt
-- Skills catalog: https://stepasidelil.github.io/llms/skills/index.json
 - Repository: https://github.com/StepAsideLiL/llms
 
 The site is served by GitHub Pages from `main` / `/ (root)`. `.nojekyll` serves the Markdown files directly.
 
-For OpenCode, register the published skills catalog or the repository as a Git reference:
+For OpenCode, fetch the hub index URL with `webfetch` or register the repository as a Git reference and start at `collections/llms.txt`.
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": ["https://stepasidelil.github.io/llms/skills/"],
   "references": {
     "llms-hub": {
       "repository": "StepAsideLiL/llms",
@@ -51,5 +43,3 @@ For OpenCode, register the published skills catalog or the repository as a Git r
   }
 }
 ```
-
-The catalog provides `llms-hub`, `prosemirror`, and `codemirror` skills. Increment a skill's `version` in `skills/index.json` whenever its files change.

@@ -3,7 +3,7 @@ import path from 'node:path'
 
 const root = process.cwd()
 const errors = []
-const stats = { collections: 0, pages: 0, skills: 0, localLinks: 0 }
+const stats = { collections: 0, pages: 0, localLinks: 0 }
 
 const addError = (file, message) => errors.push(`${file}: ${message}`)
 const exists = async file => {
@@ -152,107 +152,10 @@ for (const slug of slugs) {
   }
 }
 
-function parseFrontmatter(text) {
-  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
-  if (!match) return null
-  const fields = {}
-  for (const line of match[1].split(/\r?\n/)) {
-    const field = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/)
-    if (field) fields[field[1]] = field[2].trim()
-  }
-  return fields
-}
-
-// Validate the OpenCode HTTP skills catalog
-const skillsRoot = 'skills'
-const catalogPath = `${skillsRoot}/index.json`
-const catalogFile = path.join(root, catalogPath)
-if (!(await exists(catalogFile))) {
-  addError(catalogPath, 'required file is missing')
-} else {
-  let catalog = null
-  try {
-    catalog = JSON.parse(await fs.readFile(catalogFile, 'utf8'))
-  } catch (error) {
-    addError(catalogPath, `invalid JSON: ${error.message}`)
-  }
-
-  if (catalog) {
-    if (!Array.isArray(catalog.skills)) {
-      addError(catalogPath, 'must contain a skills array')
-    } else {
-      const listed = new Set()
-      for (const [index, entry] of catalog.skills.entries()) {
-        const label = `${catalogPath} skills[${index}]`
-        if (!entry || typeof entry !== 'object') {
-          addError(label, 'entry must be an object')
-          continue
-        }
-        const name = entry.name
-        if (typeof name !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) {
-          addError(label, 'name must be lowercase kebab-case')
-          continue
-        }
-        if (listed.has(name)) addError(label, `duplicate skill name "${name}"`)
-        listed.add(name)
-        if ((typeof entry.version !== 'string' && typeof entry.version !== 'number') || String(entry.version).trim() === '') {
-          addError(label, 'must include a non-empty version; increment it when skill files change')
-        }
-        if (!Array.isArray(entry.files) || entry.files.length === 0) {
-          addError(label, 'must include a non-empty files array')
-          continue
-        }
-
-        const files = new Set()
-        for (const rel of entry.files) {
-          if (typeof rel !== 'string' || !rel || rel.includes('\\') || rel.startsWith('/') || /^[a-z][a-z0-9+.-]*:/i.test(rel)) {
-            addError(label, `invalid file path ${JSON.stringify(rel)}`)
-            continue
-          }
-          const normalized = path.posix.normalize(rel)
-          if (normalized !== rel || normalized === '.' || normalized === '..' || normalized.startsWith('../')) {
-            addError(label, `unsafe file path "${rel}"`)
-            continue
-          }
-          files.add(rel)
-          const skillFile = `${skillsRoot}/${name}/${rel}`
-          if (!(await exists(path.join(root, skillFile)))) {
-            addError(skillFile, `listed in ${catalogPath} but missing`)
-          }
-        }
-
-        const entryFile = files.has('SKILL.md') ? 'SKILL.md' : files.has(`${name}.md`) ? `${name}.md` : null
-        if (!entryFile) {
-          addError(label, `must include SKILL.md or ${name}.md`)
-        } else {
-          const skillFile = `${skillsRoot}/${name}/${entryFile}`
-          if (await exists(path.join(root, skillFile))) {
-            const text = await fs.readFile(path.join(root, skillFile), 'utf8')
-            const frontmatter = parseFrontmatter(text)
-            if (!frontmatter) addError(skillFile, 'must start with YAML frontmatter')
-            else {
-              if (!frontmatter.name) addError(skillFile, 'frontmatter must include a name')
-              if (!frontmatter.description) addError(skillFile, 'frontmatter must include a description')
-            }
-          }
-        }
-        stats.skills++
-      }
-
-      const skillDirs = await fs.readdir(path.join(root, skillsRoot), { withFileTypes: true })
-      for (const entry of skillDirs) {
-        if (entry.isDirectory() && !entry.name.startsWith('.') && entry.name !== 'node_modules' && !listed.has(entry.name)) {
-          addError(`${skillsRoot}/${entry.name}`, `directory is not listed in ${catalogPath}`)
-        }
-      }
-    }
-  }
-}
-
 if (errors.length) {
   console.error(`Validation failed with ${errors.length} error(s):`)
   for (const error of errors) console.error(`- ${error}`)
   process.exit(1)
 }
 
-console.log(`Validation passed: ${stats.collections} collections, ${stats.pages} pages, ${stats.skills} skills, ${stats.localLinks} local links checked.`)
+console.log(`Validation passed: ${stats.collections} collections, ${stats.pages} pages, ${stats.localLinks} local links checked.`)
